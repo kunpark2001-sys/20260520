@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>예전교회 주일 예배 스터디 카드</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&family=Nanum+Myeongjo:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #1e3a8a; --primary-light: #eff6ff; --primary-dark: #172554;
+            --bg: #f1f5f9; --app-bg: #f8fafc; 
+        }
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; } 
+        body { background-color: var(--bg); margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100dvh; font-family: 'Noto Sans KR', sans-serif; overflow: hidden; }
+        .app-container { width: 100vw; height: 100dvh; background-color: var(--app-bg); display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; }
+        .app-container::-webkit-scrollbar { display: none; }
+        @media (min-width: 768px) { .app-container { width: 450px; height: 90vh; border-radius: 2.5rem; border: 10px solid #1e293b; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3); } }
+        
+        .slide-section { flex: 0 0 100%; width: 100%; height: 100%; scroll-snap-align: start; scroll-snap-stop: always; display: flex; flex-direction: column; position: relative; overflow: hidden; background: white; }
+        .section-content { flex: 1; overflow-y: auto; padding: 3rem 1.5rem 2rem 1.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+        .section-content::-webkit-scrollbar { display: none; }
+        
+        .nav-footer { flex-shrink: 0; padding: 1.2rem 1.5rem; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(15px); display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid #e2e8f0; z-index: 40; }
+        .btn-nav { padding: 0.9rem 1rem; border-radius: 1.2rem; font-weight: 700; font-size: 0.95rem; flex: 1; text-align: center; cursor: pointer; border: none; transition: 0.3s; }
+        .btn-next { background-color: var(--primary); color: white; }
+        .btn-prev { background-color: #f1f5f9; color: #64748b; border: 1px solid #e2e8f0; }
+        
+        .detail-text { font-size: 1.15rem; line-height: 1.8; color: #334155; word-break: keep-all; }
+        .video-wrapper { position: relative; padding-bottom: 56.25%; border-radius: 1rem; overflow: hidden; background: #000; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+        .video-wrapper iframe { position: absolute; inset: 0; width: 100%; height: 100%; }
+        
+        .badge { display: inline-block; padding: 0.3rem 0.8rem; background-color: var(--primary-light); color: var(--primary-dark); font-weight: 700; border-radius: 2rem; font-size: 0.85rem; margin-bottom: 1rem; }
+        .card { background: white; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); border: 1px solid #f1f5f9; }
+        
+        .mask-word { background: #e2e8f0; color: #e2e8f0; padding: 0 4px; border-radius: 4px; cursor: pointer; transition: 0.3s; }
+        .mask-word:active { background: transparent; color: var(--primary-dark); font-weight: bold; }
+
+        @media print {
+            body, html { background: white !important; overflow: visible !important; height: auto !important; }
+            .app-container { display: block !important; width: 100% !important; border: none !important; box-shadow: none !important; }
+            .slide-section { page-break-after: always !important; height: auto !important; display: block !important; border-bottom: 1px solid #eee; padding-bottom: 2rem; }
+            .nav-footer, .btn-nav { display: none !important; }
+            .section-content { padding: 1rem 0 !important; overflow: visible !important; }
+            .card { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container" id="app">
+
+        <!-- 1번 슬라이드: 메인 및 영상 -->
+        <div class="slide-section" id="sec1">
+            <div class="section-content">
+                <div>
+                    <span class="badge">예전교회 2026.5.24</span>
+                    <h1 class="text-3xl font-bold text-gray-800 font-[Nanum_Myeongjo] leading-tight mb-2">하나님의 통치에 대한 믿음의 반응</h1>
+                    <p class="text-gray-500 font-medium">본문: 하박국 2:1-4 / 3:17-18</p>
+                </div>
+                <div class="video-wrapper mt-4">
+                    <iframe src="https://www.youtube.com/embed/ttmU9NDXpn4" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="card mt-4 bg-[var(--primary-light)] border-none">
+                    <p class="text-[var(--primary-dark)] font-bold text-center">"외적인 환경이 무너질지라도 기쁨의 근원이신 하나님을 선택하십시오."</p>
+                </div>
+            </div>
+            <div class="nav-footer">
+                <button class="btn-nav btn-next w-full" onclick="scrollToSec('sec2')">설교 강해 보기 ➔</button>
+            </div>
+        </div>
+
+        <!-- 2번 슬라이드: 설교 강해 -->
+        <div class="slide-section" id="sec2">
+            <div class="section-content">
+                <span class="badge">Sermon Outline</span>
+                <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-[var(--primary)] pb-2 inline-block mb-4">설교 강해</h2>
+                
+                <div class="space-y-4">
+                    <div class="card"><h3 class="font-bold text-lg mb-1">서론</h3><p class="text-gray-600">사막을 여행할 때 무덤을 보고 절망을 선택하느냐, 마을이 가까워졌다는 소망을 선택하느냐는 매우 중요합니다. 믿음의 의지적인 선택이 우리의 삶을 좌우합니다.</p></div>
+                    <div class="card border-l-4 border-[var(--primary)]"><h3 class="font-bold text-lg mb-1">Point 1. 고난 중에도 하나님을 선택했다</h3><p class="text-gray-600">바벨론의 침공이라는 두려운 전쟁 소문 앞에서도 하박국 선지자는 낙심하지 않고, 잘못을 깨닫게 하시는 하나님의 환난 주권을 인정하며 감사의 자리로 나아갔습니다.</p></div>
+                    <div class="card border-l-4 border-[var(--primary)]"><h3 class="font-bold text-lg mb-1">Point 2. 없는 중에도 하나님을 선택했다</h3><p class="text-gray-600">무화과, 포도, 감람나무의 소출이 없고 외양간에 소가 없을지라도 원망하지 않았습니다. 감사는 소망과 믿음이 있는 자만이 할 수 있으며 절망의 덫을 이겨내는 강력한 무기입니다.</p></div>
+                    <div class="card border-l-4 border-[var(--primary)]"><h3 class="font-bold text-lg mb-1">Point 3. 즐거움의 원천인 하나님을 선택했다</h3><p class="text-gray-600">눈에 보이는 소유나 환경이 감사의 조건이 아니라, 영원히 변하지 않고 살아계시는 하나님 자체가 기쁨의 원천이 될 때 우리는 어떤 상황에서도 요동하지 않습니다.</p></div>
+                    <div class="card bg-gray-50"><h3 class="font-bold text-lg mb-1">결론</h3><p class="text-gray-600">우리의 참된 힘과 능력의 근원은 오직 여호와 하나님이십니다. 고여서 썩어지는 세상의 힘이 아니라 솟아나는 생수와 같은 하나님의 공급하심으로 높은 곳을 다니는 사슴과 같은 승리의 삶을 사십시오.</p></div>
+                </div>
+            </div>
+            <div class="nav-footer">
+                <button class="btn-nav btn-prev" onclick="scrollToSec('sec1')">이전</button>
+                <button class="btn-nav btn-next" onclick="scrollToSec('sec3')">성서 주해 ➔</button>
+            </div>
+        </div>
+
+        <!-- 3번 슬라이드: 심층 성서 주해 -->
+        <div class="slide-section" id="sec3">
+            <div class="section-content">
+                <span class="badge">Deep Exegesis</span>
+                <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-[var(--primary)] pb-2 inline-block mb-4">본문 깊이 읽기</h2>
+                <div class="card">
+                    <p class="detail-text">
+                        하박국 선지자가 직면한 현실은 심판의 도구로 사용되는 바벨론의 잔인한 침략과 국가적 멸망의 전조였습니다. 
+                        인간적인 시선으로 볼 때 창자가 흔들리고 뼈가 썩어들어가는 극심한 공포와 두려움의 환경이었습니다. 
+                        그러나 하박국은 역사의 수레바퀴를 굴리시는 분이 열강의 권력이 아니라 오직 여호와 하나님이심을 깨달았습니다. 
+                        이로 인해 그의 기도는 단순한 탄식에서 하나님의 주권적 통치를 전적으로 수용하는 차원 높은 신뢰의 찬양으로 도약합니다. 
+                        눈에 보이는 모든 생존 기반이 사라질지라도 구원의 하나님 한 분만으로 기뻐하겠다는 고백은 기독교 신학의 핵심적인 의인 사상을 대변합니다.
+                    </p>
+                </div>
+            </div>
+            <div class="nav-footer">
+                <button class="btn-nav btn-prev" onclick="scrollToSec('sec2')">이전</button>
+                <button class="btn-nav btn-next" onclick="scrollToSec('sec4')">원어 탐구 ➔</button>
+            </div>
+        </div>
+
+        <!-- 4번 슬라이드: 성서 원어 탐구 -->
+        <div class="slide-section" id="sec4">
+            <div class="section-content">
+                <span class="badge">Lexicon</span>
+                <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-[var(--primary)] pb-2 inline-block mb-4">성서 원어 탐구</h2>
+                <div class="space-y-4">
+                    <div class="card"><div class="text-[var(--primary)] font-bold text-lg">에무나 (Emunah)</div><div class="text-xl font-bold">믿음, 신실함, 성실</div><p class="text-gray-600">하박국 2:4의 "의인은 믿음으로 살리라"에 사용된 단어로, 단순한 지적 동의를 넘어 환난 중에도 변함없이 하나님을 신뢰하고 버티어내는 의지적 신실함을 뜻합니다.</p></div>
+                    <div class="card"><div class="text-[var(--primary)] font-bold text-lg">알라츠 (Alats)</div><div class="text-xl font-bold">즐거워하다, 기뻐 날뛰다</div><p class="text-gray-600">하박국 3:18의 "여호와를 인하여 즐거워하며"에 해당하는 단어로, 외적인 조건의 성취 때문이 아니라 하나님의 존재 자체로 인해 내면에서 솟구치는 격정적인 기쁨을 의미합니다.</p></div>
+                    <div class="card"><div class="text-[var(--primary)] font-bold text-lg">하일 (Chayil)</div><div class="text-xl font-bold">힘, 능력, 군대</div><p class="text-gray-600">하박국 3:19의 "주 여호와는 나의 힘이시라"에 사용되었으며, 고갈되거나 소멸하는 인간의 자원이 아닌, 영원히 솟아나는 생수와 같이 원천으로부터 끊임없이 공급되는 초자연적인 신적인 능력을 말합니다.</p></div>
+                </div>
+            </div>
+            <div class="nav-footer">
+                <button class="btn-nav btn-prev" onclick="scrollToSec('sec3')">이전</button>
+                <button class="btn-nav btn-next" onclick="scrollToSec('sec5')">QT 묵상 ➔</button>
+            </div>
+        </div>
+
+        <!-- 5번 슬라이드: QT 4단계 -->
+        <div class="slide-section" id="sec5">
+            <div class="section-content">
+                <span class="badge">Quiet Time</span>
+                <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-[var(--primary)] pb-2 inline-block mb-4">말씀 묵상 (4 Step)</h2>
+                <div class="space-y-4">
+                    <div class="card"><h3 class="font-bold text-[var(--primary)] mb-2">👀 관찰</h3><p class="text-gray-800 font-medium">하박국 선지자가 처한 외적인 고난의 상황과, 그가 열거한 '없는 것' 6가지는 구체적으로 무엇입니까?</p></div>
+                    <div class="card"><h3 class="font-bold text-[var(--primary)] mb-2">💡 해석</h3><p class="text-gray-800 font-medium">하박국이 모든 소출과 가축이 사라진 극단적 절망의 환경 속에서도 불평 대신 여호와로 인해 기뻐할 수 있었던 근본적인 이유는 어디에 있습니까?</p></div>
+                    <div class="card"><h3 class="font-bold text-[var(--primary)] mb-2">❤️ 적용</h3><p class="text-gray-800 font-medium">최근 나의 삶에서 뜻대로 일이 풀리지 않거나 경제적, 환경적 결핍으로 인해 원망과 절망의 덫에 빠졌던 영역은 무엇입니까?</p></div>
+                    <div class="card"><h3 class="font-bold text-[var(--primary)] mb-2">🔥 결단</h3><p class="text-gray-800 font-medium">환경을 바라보던 불 신앙적 시선을 거두고, 기쁨과 힘의 원천이신 하나님만을 전적으로 신뢰하기 위해 오늘 내가 드려야 할 차원 높은 감사의 고백은 무엇입니까?</p></div>
+                </div>
+            </div>
+            <div class="nav-footer">
+                <button class="btn-nav btn-prev" onclick="scrollToSec('sec4')">이전</button>
+                <button class="btn-nav btn-next" onclick="scrollToSec('sec6')">5단계 실천 ➔</button>
+            </div>
+        </div>
+
+        <!-- 6번 슬라이드: 5단계 실천 -->
+        <div class="slide-section" id="sec6">
+            <div class="section-content">
+                <span class="badge">Action Plan</span>
+                <h2 class="text-2xl font-bold text-gray-800 border-b-2 border-[var(--primary)] pb-2 inline-block mb-4">삶의 변화를 위한 5단계</h2>
+                <div class="space-y-3">
+                    <div class="card flex gap-3"><div class="bg-[var(--primary-light)] text-[var(--primary-dark)] px-3 py-1 rounded-lg font-bold shrink-0">1</div><p class="text-gray-700 pt-1">**부정적 언어 차단**: 하루 동안 불평, 원망, 절망 섞인 대화와 고백을 철저히 금하고 입술을 지킵니다.</p></div>
+                    <div class="card flex gap-3"><div class="bg-[var(--primary-light)] text-[var(--primary-dark)] px-3 py-1 rounded-lg font-bold shrink-0">2</div><p class="text-gray-700 pt-1">**고난의 유익 묵상**: 현재 겪고 있는 시련이 나를 단단하게 만들고 기도를 깊어지게 하는 영적 훈련임을 인정합니다.</p></div>
+                    <div class="card flex gap-3"><div class="bg-[var(--primary-light)] text-[var(--primary-dark)] px-3 py-1 rounded-lg font-bold shrink-0">3</div><p class="text-gray-700 pt-1">**선제적 감사 적기**: 수확이나 성과가 아직 나타나지 않았더라도 믿음으로 먼저 감사할 제목 3가지를 기록합니다.</p></div>
+                    <div class="card flex gap-3"><div class="bg-[var(--primary-light)] text-[var(--primary-dark)] px-3 py-1 rounded-lg font-bold shrink-0">4</div><p class="text-gray-700 pt-1">**관계 속 배려 실천**: 사소한 소유나 이익에 집착하여 가까운 이웃이나 가족의 마음을 아프게 하지 않도록 양보하고 배려합니다.</p></div>
+                    <div class="card flex gap-3"><div class="bg-[var(--primary-light)] text-[var(--primary-dark)] px-3 py-1 rounded-lg font-bold shrink-0">5</div><p class="text-gray-700 pt-1">**영적 생수 공급**: 내 지혜나 인맥이 아닌 매일 아침 말씀과 기도의 샘을 파서 하나님으로부터 오는 중단 없는 새 힘을 공급받습니다.</p></div>
+                </div>
+            </div>
+            <div class="nav-footer">
+                <button class="btn-nav btn-prev" onclick="scrollToSec('sec5')">이전</button>
+                <button class="btn-nav btn-next" onclick="scrollToSec('sec7')">말씀 암송 ➔</button>
+            </div>
+        </div>
+
+        <!-- 7번 슬라이드: 말씀 암송 -->
+        <div class="slide-section" id="sec7">
+            <div class="section-content flex flex-col justify-center text-center">
+                <span class="badge mx-auto">Memory Verse</span>
+                <h2 class="text-2xl font-bold text-gray-800 mb-8">이번 주 암송 구절</h2>
+                <div class="card py-8 px-6 border-2 border-[var(--primary-light)]">
+                    <p class="text-xl leading-loose font-medium text-gray-800">
+                        비록 무화과나무가 무성치 못하며 포도나무에 열매가 없으며 감람나무에 소출이 없으며 밭에 식물이 없으며 우리에 양이 없으며 외양간에 소가 없을찌라도 나는 <span class="mask-word">여호와</span>를 인하여 즐거워하며 나의 <span class="mask-word">구원</span>의 하나님을 인하여 <span class="mask-word">기뻐하리로다</span>
+                    </p>
+                    <p class="mt-8 font-bold text-[var(--primary-dark)] text-lg">(하박국 3:17-18)</p>
+                </div>
+                <p class="text-gray-500 mt-8 text-sm">빈칸의 키워드를 묵상하며 암송해 보세요.</p>
+            </div>
+            <div class="nav-footer">
+                <button class="btn-nav btn-prev" onclick="scrollToSec('sec6')">이전</button>
+                <button class="btn-nav bg-gray-800 text-white" onclick="scrollToSec('sec1')">처음으로 ↺</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function scrollToSec(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+        
+        // 마스크 워드 터치 이벤트 (동적 바인딩)
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelectorAll('.mask-word').forEach(word => {
+                word.addEventListener('click', function() {
+                    this.style.background = 'transparent';
+                    this.style.color = 'var(--primary-dark)';
+                    this.style.fontWeight = 'bold';
+                });
+            });
+        });
+    </script>
+</body>
+</html>
